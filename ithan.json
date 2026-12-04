@@ -799,8 +799,8 @@
       }
     },
     {
-      "id": "WS2",
-      "descr": "WS2 robot picks parts from its conveyor and places them in the box.",
+      "id": "WS",
+      "descr": "WS robot picks parts from its conveyor and places them in the another conveyor.",
       "type": "https://w3id.org/ontoeng/factory#MachineTool",
       "representations": [
         {
@@ -808,12 +808,12 @@
           "unit": 1
         }
       ],
-      "position": [-2539.61, 0, -2566.9],
-      "rotation": [0, -1.57673, 0],
+      "position": [-613.14, 0, -879.62],
+      "rotation": [0, 1.57673, 0],
       "placementRelTo": "building"
     },
     {
-      "id": "WS2.base",
+      "id": "WS.base",
       "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
       "representations": [
         {
@@ -822,11 +822,11 @@
         }
       ],
       "position": [0, 0, 0],
-      "placementRelTo": "WS2.Robot",
-      "parentObject": "WS2.Robot"
+      "placementRelTo": "WS.Robot",
+      "parentObject": "WS.Robot"
     },
     {
-      "id": "WS2.link1",
+      "id": "WS.link1",
       "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
       "representations": [
         {
@@ -836,11 +836,11 @@
       ],
       "position": [0, 86.05, 0],
       "rotation": [0, 0.556, 0],
-      "placementRelTo": "WS2.base",
-      "parentObject": "WS2.base"
+      "placementRelTo": "WS.base",
+      "parentObject": "WS.base"
     },
     {
-      "id": "WS2.link2",
+      "id": "WS.link2",
       "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
       "representations": [
         {
@@ -850,11 +850,11 @@
       ],
       "position": [0, 65.85, 54],
       "rotation": [0, 0, -0.78],
-      "placementRelTo": "WS2.link1",
-      "parentObject": "WS2.link1"
+      "placementRelTo": "WS.link1",
+      "parentObject": "WS.link1"
     },
     {
-      "id": "WS2.link3",
+      "id": "WS.link3",
       "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
       "representations": [
         {
@@ -864,11 +864,11 @@
       ],
       "position": [0, 243.65, 23.6],
       "rotation": [0, 0, 0.482],
-      "placementRelTo": "WS2.link2",
-      "parentObject": "WS2.link2"
+      "placementRelTo": "WS.link2",
+      "parentObject": "WS.link2"
     },
     {
-      "id": "WS2.link4",
+      "id": "WS.link4",
       "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
       "representations": [
         {
@@ -878,11 +878,11 @@
       ],
       "position": [0, 213, -8],
       "rotation": [0, 0, -1.272],
-      "placementRelTo": "WS2.link3",
-      "parentObject": "WS2.link3"
+      "placementRelTo": "WS.link3",
+      "parentObject": "WS.link3"
     },
     {
-      "id": "WS2.link5",
+      "id": "WS.link5",
       "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
       "representations": [
         {
@@ -892,11 +892,11 @@
       ],
       "position": [0, 42.6, 40.8],
       "rotation": [0, 1.571, 0],
-      "placementRelTo": "WS2.link4",
-      "parentObject": "WS2.link4"
+      "placementRelTo": "WS.link4",
+      "parentObject": "WS.link4"
     },
     {
-      "id": "WS2.link6",
+      "id": "WS.link6",
       "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
       "representations": [
         {
@@ -906,11 +906,11 @@
       ],
       "position": [0, 40.8, 42.6],
       "rotation": [0, 0, 0.55],
-      "placementRelTo": "WS2.link5",
-      "parentObject": "WS2.link5"
+      "placementRelTo": "WS.link5",
+      "parentObject": "WS.link5"
     },
     {
-      "id": "WS2.EndEffector",
+      "id": "WS.EndEffector",
       "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
       "representations": [
         {
@@ -919,11 +919,11 @@
         }
       ],
       "position": [0, 0, 38],
-      "placementRelTo": "WS2.link6",
-      "parentObject": "WS2.link6"
+      "placementRelTo": "WS.link6",
+      "parentObject": "WS.link6"
     },
     {
-      "id": "WS2.Gripper1",
+      "id": "WS.Gripper1",
       "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
       "representations": [
         {
@@ -932,11 +932,11 @@
         }
       ],
       "position": [0, -36.5, 45],
-      "placementRelTo": "WS2.EndEffector",
-      "parentObject": "WS2.EndEffector"
+      "placementRelTo": "WS.EndEffector",
+      "parentObject": "WS.EndEffector"
     },
     {
-      "id": "WS2.Gripper2",
+      "id": "WS.Gripper2",
       "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
       "representations": [
         {
@@ -945,19 +945,19 @@
         }
       ],
       "position": [0, 40.5, 45],
-      "placementRelTo": "WS2.EndEffector",
-      "parentObject": "WS2.EndEffector"
+      "placementRelTo": "WS.EndEffector",
+      "parentObject": "WS.EndEffector"
     },
     {
-      "id": "WS2.Workholding",
+      "id": "WS.Workholding",
       "type": "https://w3id.org/ontoeng/factory#WorkholdingPosition",
       "position": [-5.85, 2, 98],
       "rotation": [-1.5707963267949, 0, 0],
-      "placementRelTo": "WS2.EndEffector",
-      "parentObject": "WS2.EndEffector"
+      "placementRelTo": "WS.EndEffector",
+      "parentObject": "WS.EndEffector"
     },
     {
-      "id": "WS2.Conveyor",
+      "id": "WS.Conveyor",
       "type": "https://w3id.org/ontoeng/factory#Conveyor",
       "representations": [
         {
@@ -966,18 +966,18 @@
         }
       ],
       "position": [0, 0, 0],
-      "placementRelTo": "WS2",
-      "parentObject": "WS2"
+      "placementRelTo": "WS",
+      "parentObject": "WS"
     },
     {
-      "id": "WS2.PalletPosition",
+      "id": "WS.PalletPosition",
       "type": "https://w3id.org/ontoeng/factory#PalletPosition",
       "position": [0, 230, -55.55],
-      "placementRelTo": "WS2.Conveyor",
-      "parentObject": "WS2.Conveyor"
+      "placementRelTo": "WS.Conveyor",
+      "parentObject": "WS.Conveyor"
     },
     {
-      "id": "WS2.Robot",
+      "id": "WS.Robot",
       "type": "https://w3id.org/ontoeng/factory#Robot",
       "representations": [
         {
@@ -986,8 +986,8 @@
         }
       ],
       "position": [-330, 0, 12.5],
-      "placementRelTo": "WS2",
-      "parentObject": "WS2"
+      "placementRelTo": "WS",
+      "parentObject": "WS"
     },
     {
       "id": "WS2",
@@ -999,7 +999,7 @@
           "unit": 1
         }
       ],
-      "position": [-2539.61, 0, -2566.9],
+      "position": [-1613.88, 0, -879.62],
       "rotation": [0, -1.57673, 0],
       "placementRelTo": "building"
     },
