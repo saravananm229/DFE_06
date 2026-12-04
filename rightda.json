@@ -1176,7 +1176,7 @@
           "unit": 1
         }
       ],
-      "position": [-330, 0, 12.5],
+      "position": [-250, 0, 12.5],
       "placementRelTo": "WS2",
       "parentObject": "WS2"
     }
