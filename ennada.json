@@ -985,7 +985,7 @@
           "unit": 1
         }
       ],
-      "position": [-330, 0, 12.5],
+      "position": [-330, 0, 250],
       "placementRelTo": "WS",
       "parentObject": "WS"
     },
@@ -1176,7 +1176,7 @@
           "unit": 1
         }
       ],
-      "position": [-250, 0, 12.5],
+      "position": [-330, 0, 160],
       "placementRelTo": "WS2",
       "parentObject": "WS2"
     }
