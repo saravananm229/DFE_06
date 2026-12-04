@@ -1,0 +1,520 @@
+{
+  "context": {
+    "UnitOfMeasureScale": 0.001,
+    "Zup": false,
+    "RepoPath": ""
+  },
+  "scene": [
+    "building",
+    "B1",
+    "B4",
+    "part_01",
+    "part_02",
+    "part_03",
+    "part_04",
+    "part_05",
+    "part_06",
+    "part_07",
+    "part_08",
+    "part_09",
+    "part_10",
+    "Grid",
+    "Box",
+    "WS",
+    "WS.base",
+    "WS.link1",
+    "WS.link2",
+    "WS.link3",
+    "WS.link4",
+    "WS.link5",
+    "WS.link6",
+    "WS.EndEffector",
+    "WS.Gripper",
+    "WS.Gripper1",
+    "WS.Gripper2",
+    "WS.Workholding",
+    "WS.Conveyor",
+    "WS.PalletPosition",
+    "WS.Robot",
+    "WS2",
+    "WS2.base",
+    "WS2.link1",
+    "WS2.link2",
+    "WS2.link3",
+    "WS2.link4",
+    "WS2.link5",
+    "WS2.link6",
+    "WS2.EndEffector",
+    "WS2.Gripper",
+    "WS2.Gripper1",
+    "WS2.Gripper2",
+    "WS2.Workholding",
+    "WS2.Conveyor",
+    "WS2.PalletPosition",
+    "WS2.Robot"
+  ],
+  "assets": [
+    {
+      "id": "building",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcBuilding"
+    },
+    {
+      "id": "B1",
+      "type": "https://w3id.org/ontoeng/factory#Conveyor",
+      "representations": [{"file": "ConveyorNew.glb", "unit": 1}],
+      "position": [0, 0, 0],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {
+        "mass": 0,
+        "restitution": 0.3,
+        "friction": 0.0,
+        "MotionType": "ANIMATED"
+      },
+      "statechart": {
+        "id": "B1_SC",
+        "initial": "idle",
+        "states": {
+          "idle": {
+            "on": {"B1startF": "forward", "B1startB": "backward"},
+            "entry": {"action": "surfaceVelocity", "target": "B1", "velocity": [0, 0, 0]}
+          },
+          "forward": {
+            "on": {"B1stop": "idle"},
+            "entry": {"action": "surfaceVelocity", "target": "B1", "velocity": [0, 0, 40]}
+          },
+          "backward": {
+            "on": {"B1stop": "idle"},
+            "entry": {"action": "surfaceVelocity", "target": "B1", "velocity": [0, 0, -40]}
+          }
+        }
+      }
+    },
+    {
+      "id": "B4",
+      "type": "https://w3id.org/ontoeng/factory#Conveyor",
+      "representations": [{"file": "ConveyorNew.glb", "unit": 1}],
+      "position": [-2218.877, 0, -1873.449],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {
+        "mass": 0,
+        "restitution": 0.3,
+        "friction": 0.0,
+        "MotionType": "ANIMATED"
+      },
+      "statechart": {
+        "id": "B4_SC",
+        "initial": "idle",
+        "states": {
+          "idle": {
+            "on": {"B4startF": "forward", "B4startB": "backward"},
+            "entry": {"action": "surfaceVelocity", "target": "B4", "velocity": [0, 0, 0]}
+          },
+          "forward": {
+            "on": {"B4stop": "idle"},
+            "entry": {"action": "surfaceVelocity", "target": "B4", "velocity": [0, 0, 60]}
+          },
+          "backward": {
+            "on": {"B4stop": "idle"},
+            "entry": {"action": "surfaceVelocity", "target": "B4", "velocity": [0, 0, -60]}
+          }
+        }
+      }
+    },
+    {
+      "id": "part_01",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [{"file": "Part.glb", "unit": 1}],
+      "position": [0, 230, -900],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {"mass": 1, "restitution": 0.1, "friction": 0.95, "MotionType": "DYNAMIC"}
+    },
+    {
+      "id": "part_02",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [{"file": "Part.glb", "unit": 1}],
+      "position": [0, 230, -700],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {"mass": 1, "restitution": 0.1, "friction": 0.95, "MotionType": "DYNAMIC"}
+    },
+    {
+      "id": "part_03",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [{"file": "Part.glb", "unit": 1}],
+      "position": [0, 230, -500],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {"mass": 1, "restitution": 0.1, "friction": 0.95, "MotionType": "DYNAMIC"}
+    },
+    {
+      "id": "part_04",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [{"file": "Part.glb", "unit": 1}],
+      "position": [0, 230, -300],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {"mass": 1, "restitution": 0.1, "friction": 0.96, "MotionType": "DYNAMIC"}
+    },
+    {
+      "id": "part_05",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [{"file": "Part.glb", "unit": 1}],
+      "position": [0, 230, -100],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {"mass": 1, "restitution": 0.1, "friction": 0.97, "MotionType": "DYNAMIC"}
+    },
+    {
+      "id": "part_06",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [{"file": "Part.glb", "unit": 1}],
+      "position": [0, 230, 100],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {"mass": 1, "restitution": 0.1, "friction": 0.98, "MotionType": "DYNAMIC"}
+    },
+    {
+      "id": "part_07",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [{"file": "Part.glb", "unit": 1}],
+      "position": [0, 230, 300],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {"mass": 1, "restitution": 0.1, "friction": 0.99, "MotionType": "DYNAMIC"}
+    },
+    {
+      "id": "part_08",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [{"file": "Part.glb", "unit": 1}],
+      "position": [0, 230, 500],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {"mass": 1, "restitution": 0.1, "friction": 0.1, "MotionType": "DYNAMIC"}
+    },
+    {
+      "id": "part_09",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [{"file": "Part.glb", "unit": 1}],
+      "position": [0, 230, 700],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {"mass": 1, "restitution": 0.1, "friction": 0.101, "MotionType": "DYNAMIC"}
+    },
+    {
+      "id": "part_10",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [{"file": "Part.glb", "unit": 1}],
+      "position": [0, 230, 900],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {"mass": 1, "restitution": 0.1, "friction": 0.95, "MotionType": "DYNAMIC"}
+    },
+    {
+      "id": "Grid",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [{"file": "Grid.glb", "unit": 1}],
+      "position": [0, 540, -1100],
+      "rotation": [0, -1.5707963267949, -1.5707963267949],
+      "placementRelTo": "building",
+      "properties": {"mass": 0, "restitution": 0.3, "friction": 0.0, "MotionType": "ANIMATED"}
+    },
+    {
+      "id": "Box",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [{"file": "Box_large.glb", "unit": 1}],
+      "position": [-2200, 0, -3000],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {"mass": 0, "restitution": 0.3, "friction": 0.0, "MotionType": "ANIMATED"}
+    },
+    {
+      "id": "WS",
+      "descr": "WS picks each dynamic part from its source position and releases it on the WS conveyor.",
+      "type": "https://w3id.org/ontoeng/factory#MachineTool",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb", "unit": 1}],
+      "position": [-613.14, 0, -879.62],
+      "rotation": [0, 1.57673, 0],
+      "placementRelTo": "building"
+    },
+    {
+      "id": "WS.base",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URbase", "unit": 1}],
+      "position": [0, 0, 0],
+      "placementRelTo": "WS.Robot",
+      "parentObject": "WS.Robot"
+    },
+    {
+      "id": "WS.link1",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URjoint1", "unit": 1}],
+      "position": [0, 86.05, 0],
+      "rotation": [0, 0.556, 0],
+      "placementRelTo": "WS.base",
+      "parentObject": "WS.base"
+    },
+    {
+      "id": "WS.link2",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URjoint2", "unit": 1}],
+      "position": [0, 65.85, 54],
+      "rotation": [0, 0, -0.78],
+      "placementRelTo": "WS.link1",
+      "parentObject": "WS.link1"
+    },
+    {
+      "id": "WS.link3",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URjoint3", "unit": 1}],
+      "position": [0, 243.65, 23.6],
+      "rotation": [0, 0, 0.482],
+      "placementRelTo": "WS.link2",
+      "parentObject": "WS.link2"
+    },
+    {
+      "id": "WS.link4",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URjoint4", "unit": 1}],
+      "position": [0, 213, -8],
+      "rotation": [0, 0, -1.272],
+      "placementRelTo": "WS.link3",
+      "parentObject": "WS.link3"
+    },
+    {
+      "id": "WS.link5",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URjoint5", "unit": 1}],
+      "position": [0, 42.6, 40.8],
+      "rotation": [0, 1.571, 0],
+      "placementRelTo": "WS.link4",
+      "parentObject": "WS.link4"
+    },
+    {
+      "id": "WS.link6",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URjoint6", "unit": 1}],
+      "position": [0, 40.8, 42.6],
+      "rotation": [0, 0, 0.55],
+      "placementRelTo": "WS.link5",
+      "parentObject": "WS.link5"
+    },
+    {
+      "id": "WS.EndEffector",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#UREndEffector", "unit": 1}],
+      "position": [0, 0, 38],
+      "placementRelTo": "WS.link6",
+      "parentObject": "WS.link6"
+    },
+    {
+      "id": "WS.Gripper",
+      "type": "https://w3id.org/ontoeng/factory#JawGripper",
+      "position": [0, 0, 0],
+      "placementRelTo": "WS.EndEffector",
+      "parentObject": "WS.EndEffector"
+    },
+    {
+      "id": "WS.Gripper1",
+      "type": "https://w3id.org/ontoeng/factory#JawFinger",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URgripper1", "unit": 1}],
+      "position": [0, -36.5, 45],
+      "placementRelTo": "WS.Gripper",
+      "parentObject": "WS.Gripper",
+      "properties": {"mass": 0, "restitution": 0.0, "friction": 0.0, "MotionType": "ANIMATED", "isTrigger": true}
+    },
+    {
+      "id": "WS.Gripper2",
+      "type": "https://w3id.org/ontoeng/factory#JawFinger",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URgripper2", "unit": 1}],
+      "position": [0, 40.5, 45],
+      "placementRelTo": "WS.Gripper",
+      "parentObject": "WS.Gripper",
+      "properties": {"mass": 0, "restitution": 0.0, "friction": 0.0, "MotionType": "ANIMATED", "isTrigger": true}
+    },
+    {
+      "id": "WS.Workholding",
+      "type": "https://w3id.org/ontoeng/factory#WorkholdingPosition",
+      "position": [-5.85, 2, 98],
+      "rotation": [-1.5707963267949, 0, 0],
+      "placementRelTo": "WS.EndEffector",
+      "parentObject": "WS.EndEffector"
+    },
+    {
+      "id": "WS.Conveyor",
+      "type": "https://w3id.org/ontoeng/factory#Conveyor",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#Conveyor_Main", "unit": 1}],
+      "position": [0, 0, 0],
+      "placementRelTo": "WS",
+      "parentObject": "WS",
+      "properties": {"mass": 0, "restitution": 0.3, "friction": 0.0, "MotionType": "ANIMATED"},
+      "statechart": {
+        "id": "WS_Conveyor_SC",
+        "initial": "idle",
+        "states": {
+          "idle": {
+            "on": {"WSConveyorStart": "running"},
+            "entry": {"action": "surfaceVelocity", "target": "WS.Conveyor", "velocity": [0, 0, 0]}
+          },
+          "running": {
+            "on": {"WSConveyorStop": "idle"},
+            "entry": {"action": "surfaceVelocity", "target": "WS.Conveyor", "velocity": [-40, 0, 0]}
+          }
+        }
+      }
+    },
+    {
+      "id": "WS.PalletPosition",
+      "type": "https://w3id.org/ontoeng/factory#PalletPosition",
+      "position": [0, 230, -55.55],
+      "placementRelTo": "WS.Conveyor",
+      "parentObject": "WS.Conveyor"
+    },
+    {
+      "id": "WS.Robot",
+      "type": "https://w3id.org/ontoeng/factory#Robot",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URPPs_Robot", "unit": 1}],
+      "position": [-330, 0, 250],
+      "placementRelTo": "WS",
+      "parentObject": "WS"
+    },
+    {
+      "id": "WS2",
+      "descr": "WS2 picks parts from its conveyor and places them on B4.",
+      "type": "https://w3id.org/ontoeng/factory#MachineTool",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb", "unit": 1}],
+      "position": [-1613.88, 0, -879.62],
+      "rotation": [0, -1.57673, 0],
+      "placementRelTo": "building"
+    },
+    {
+      "id": "WS2.base",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URbase", "unit": 1}],
+      "position": [0, 0, 0],
+      "placementRelTo": "WS2.Robot",
+      "parentObject": "WS2.Robot"
+    },
+    {
+      "id": "WS2.link1",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URjoint1", "unit": 1}],
+      "position": [0, 86.05, 0],
+      "rotation": [0, 0.556, 0],
+      "placementRelTo": "WS2.base",
+      "parentObject": "WS2.base"
+    },
+    {
+      "id": "WS2.link2",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URjoint2", "unit": 1}],
+      "position": [0, 65.85, 54],
+      "rotation": [0, 0, -0.78],
+      "placementRelTo": "WS2.link1",
+      "parentObject": "WS2.link1"
+    },
+    {
+      "id": "WS2.link3",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URjoint3", "unit": 1}],
+      "position": [0, 243.65, 23.6],
+      "rotation": [0, 0, 0.482],
+      "placementRelTo": "WS2.link2",
+      "parentObject": "WS2.link2"
+    },
+    {
+      "id": "WS2.link4",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URjoint4", "unit": 1}],
+      "position": [0, 213, -8],
+      "rotation": [0, 0, -1.272],
+      "placementRelTo": "WS2.link3",
+      "parentObject": "WS2.link3"
+    },
+    {
+      "id": "WS2.link5",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URjoint5", "unit": 1}],
+      "position": [0, 42.6, 40.8],
+      "rotation": [0, 1.571, 0],
+      "placementRelTo": "WS2.link4",
+      "parentObject": "WS2.link4"
+    },
+    {
+      "id": "WS2.link6",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URjoint6", "unit": 1}],
+      "position": [0, 40.8, 42.6],
+      "rotation": [0, 0, 0.55],
+      "placementRelTo": "WS2.link5",
+      "parentObject": "WS2.link5"
+    },
+    {
+      "id": "WS2.EndEffector",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#UREndEffector", "unit": 1}],
+      "position": [0, 0, 38],
+      "placementRelTo": "WS2.link6",
+      "parentObject": "WS2.link6"
+    },
+    {
+      "id": "WS2.Gripper",
+      "type": "https://w3id.org/ontoeng/factory#JawGripper",
+      "position": [0, 0, 0],
+      "placementRelTo": "WS2.EndEffector",
+      "parentObject": "WS2.EndEffector"
+    },
+    {
+      "id": "WS2.Gripper1",
+      "type": "https://w3id.org/ontoeng/factory#JawFinger",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URgripper1", "unit": 1}],
+      "position": [0, -36.5, 45],
+      "placementRelTo": "WS2.Gripper",
+      "parentObject": "WS2.Gripper",
+      "properties": {"mass": 0, "restitution": 0.0, "friction": 0.0, "MotionType": "ANIMATED", "isTrigger": true}
+    },
+    {
+      "id": "WS2.Gripper2",
+      "type": "https://w3id.org/ontoeng/factory#JawFinger",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URgripper2", "unit": 1}],
+      "position": [0, 40.5, 45],
+      "placementRelTo": "WS2.Gripper",
+      "parentObject": "WS2.Gripper",
+      "properties": {"mass": 0, "restitution": 0.0, "friction": 0.0, "MotionType": "ANIMATED", "isTrigger": true}
+    },
+    {
+      "id": "WS2.Workholding",
+      "type": "https://w3id.org/ontoeng/factory#WorkholdingPosition",
+      "position": [-5.85, 2, 98],
+      "rotation": [-1.5707963267949, 0, 0],
+      "placementRelTo": "WS2.EndEffector",
+      "parentObject": "WS2.EndEffector"
+    },
+    {
+      "id": "WS2.Conveyor",
+      "type": "https://w3id.org/ontoeng/factory#Conveyor",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#Conveyor_Main", "unit": 1}],
+      "position": [0, 0, 0],
+      "placementRelTo": "WS2",
+      "parentObject": "WS2",
+      "properties": {"mass": 0, "restitution": 0.3, "friction": 0.0, "MotionType": "ANIMATED"}
+    },
+    {
+      "id": "WS2.PalletPosition",
+      "type": "https://w3id.org/ontoeng/factory#PalletPosition",
+      "position": [0, 230, -55.55],
+      "placementRelTo": "WS2.Conveyor",
+      "parentObject": "WS2.Conveyor"
+    },
+    {
+      "id": "WS2.Robot",
+      "type": "https://w3id.org/ontoeng/factory#Robot",
+      "representations": [{"file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URPPs_Robot", "unit": 1}],
+      "position": [-330, 0, 160],
+      "placementRelTo": "WS2",
+      "parentObject": "WS2"
+    }
+  ]
+}
