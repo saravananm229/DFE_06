@@ -311,7 +311,7 @@
         "mass": 1,
         "restitution": 0.1,
         "friction": 0.95,
-        "MotionType": "DYNAMIC"
+        
       }
     },
     {
