@@ -1060,9 +1060,10 @@
       "properties": {
         "mass": 0,
         "restitution": 0,
-        "friction": 1.0,
+        "friction": 0,
         "ShapeType": "BOX",
         "MotionType": "ANIMATED"
+        "isTrigger": true
       }
     },
     {
@@ -1089,9 +1090,10 @@
       "properties": {
         "mass": 0,
         "restitution": 0,
-        "friction": 1.0,
+        "friction": 0,
         "ShapeType": "BOX",
         "MotionType": "ANIMATED"
+        "isTrigger": true
       }
     },
     {
