@@ -1061,6 +1061,7 @@
         "friction": 1.0,
         "ShapeType": "BOX",
         "MotionType": "ANIMATED"
+         "isTrigger": true
       }
     },
     {
@@ -1088,6 +1089,7 @@
         "friction": 1.0,
         "ShapeType": "BOX",
         "MotionType": "ANIMATED"
+         "isTrigger": true
       }
     },
     {
