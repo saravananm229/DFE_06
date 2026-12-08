@@ -1,0 +1,2603 @@
+{
+  "context": {
+    "UnitOfMeasureScale": 0.001,
+    "Zup": false,
+    "RepoPath": ""
+  },
+  "scene": [
+    "building",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "part_01",
+    "part_02",
+    "part_03",
+    "part_04",
+    "part_05",
+    "part_06",
+    "part_07",
+    "part_08",
+    "part_09",
+    "part_10",
+    "PP",
+    "PP.FloatingX",
+    "PP.FloatingZ",
+    "PP.FloatingY",
+    "PP.Gripper",
+    "PP.Finger1",
+    "PP.Finger2",
+    "PP2 ",
+    "PP2.FloatingX",
+    "PP2.FloatingZ",
+    "PP2.FloatingY",
+    "PP2.Gripper",
+    "PP2.Finger1",
+    "PP2.Finger2",
+    "PP3",
+    "PP3.FloatingX",
+    "PP3.FloatingZ",
+    "PP3.FloatingY",
+    "PP3.Gripper",
+    "PP3.Finger1",
+    "PP3.Finger2",
+    "Grid",
+    "Box",
+    "WS2",
+    "WS2.base",
+    "WS2.link1",
+    "WS2.link2",
+    "WS2.link3",
+    "WS2.link4",
+    "WS2.link5",
+    "WS2.link6",
+    "WS2.EndEffector",
+    "WS2.Gripper1",
+    "WS2.Gripper2",
+    "WS2.Workholding",
+    "WS2.Conveyor",
+    "WS2.PalletPosition",
+    "WS2.Robot",
+    "B1.BeforePart10.DiffuseSensor",
+    "B1.BeforePart10.Receiver",
+    "B2.Mid.DiffuseSensor",
+    "B2.Mid.Receiver",
+    "B2.BeforePP2.DiffuseSensor",
+    "B2.BeforePP2.Receiver",
+    "B3.Mid.DiffuseSensor",
+    "B3.Mid.Receiver",
+    "B3.Exit.DiffuseSensor",
+    "B3.Exit.Receiver",
+    "B4.Mid.DiffuseSensor",
+    "B4.Mid.Receiver",
+    "B4.BeforePP3.DiffuseSensor",
+    "B4.BeforePP3.Receiver",
+    "B2PickupControl",
+    "PP2CycleControl"
+  ],
+  "assets": [
+    {
+      "id": "building",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcBuilding"
+    },
+    {
+      "id": "B1",
+      "type": "https://w3id.org/ontoeng/factory#Conveyor",
+      "representations": [
+        {
+          "file": "ConveyorNew.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "placementRelTo": "building",
+      "properties": {
+        "mass": 0,
+        "restitution": 0.3,
+        "friction": 0.0,
+        "MotionType": "ANIMATED"
+      },
+      "statechart": {
+        "id": "B1_SC",
+        "initial": "idle",
+        "states": {
+          "idle": {
+            "on": {
+              "B1startF": "forward",
+              "B1startB": "backward"
+            },
+            "entry": {
+              "action": "surfaceVelocity",
+              "target": "B1",
+              "velocity": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "forward": {
+            "on": {
+              "B1stop": "idle"
+            },
+            "entry": {
+              "action": "surfaceVelocity",
+              "target": "B1",
+              "velocity": [
+                0,
+                0,
+                80
+              ]
+            }
+          },
+          "backward": {
+            "on": {
+              "B1stop": "idle"
+            },
+            "entry": {
+              "action": "surfaceVelocity",
+              "target": "B1",
+              "velocity": [
+                0,
+                0,
+                -80
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "B2",
+      "type": "https://w3id.org/ontoeng/factory#Conveyor",
+      "representations": [
+        {
+          "file": "ConveyorNew.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        -1116.56,
+        0,
+        900.15
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "placementRelTo": "building",
+      "properties": {
+        "mass": 0,
+        "restitution": 0.3,
+        "friction": 0.0,
+        "MotionType": "ANIMATED"
+      },
+      "statechart": {
+        "id": "B2_SC",
+        "initial": "idle",
+        "states": {
+          "idle": {
+            "on": {
+              "B2startF": "forward",
+              "B2startB": "backward",
+              "B2seek": "seekFast",
+              "B2hold": "hold"
+            },
+            "entry": {
+              "action": "surfaceVelocity",
+              "target": "B2",
+              "velocity": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "forward": {
+            "on": {
+              "B2stop": "idle",
+              "B2hold": "hold"
+            },
+            "entry": {
+              "action": "surfaceVelocity",
+              "target": "B2",
+              "velocity": [
+                0,
+                0,
+                80
+              ]
+            }
+          },
+          "backward": {
+            "on": {
+              "B2stop": "idle",
+              "B2hold": "hold"
+            },
+            "entry": {
+              "action": "surfaceVelocity",
+              "target": "B2",
+              "velocity": [
+                0,
+                0,
+                -80
+              ]
+            }
+          },
+          "seekFast": {
+            "on": {
+              "B2stop": "idle",
+              "B2approach": "seekSlow",
+              "B2hold": "hold"
+            },
+            "entry": {
+              "action": "surfaceVelocity",
+              "target": "B2",
+              "velocity": [
+                0,
+                0,
+                -80
+              ]
+            }
+          },
+          "seekSlow": {
+            "on": {
+              "B2stop": "idle",
+              "B2hold": "hold"
+            },
+            "entry": {
+              "action": "surfaceVelocity",
+              "target": "B2",
+              "velocity": [
+                0,
+                0,
+                -60
+              ]
+            }
+          },
+          "hold": {
+            "on": {
+              "B2free": "idle"
+            },
+            "entry": {
+              "action": "surfaceVelocity",
+              "target": "B2",
+              "velocity": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "B3",
+      "type": "https://w3id.org/ontoeng/factory#Conveyor",
+      "representations": [
+        {
+          "file": "ConveyorNew.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        -1934.2,
+        0,
+        -220.288
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "placementRelTo": "building",
+      "properties": {
+        "mass": 0,
+        "restitution": 0.3,
+        "friction": 0.0,
+        "MotionType": "ANIMATED"
+      },
+      "statechart": {
+        "id": "B3_SC",
+        "initial": "idle",
+        "states": {
+          "idle": {
+            "on": {
+              "B3startF": "forward",
+              "B3startB": "backward"
+            },
+            "entry": {
+              "action": "surfaceVelocity",
+              "target": "B3",
+              "velocity": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "forward": {
+            "on": {
+              "B3stop": "idle"
+            },
+            "entry": {
+              "action": "surfaceVelocity",
+              "target": "B3",
+              "velocity": [
+                0,
+                0,
+                80
+              ]
+            }
+          },
+          "backward": {
+            "on": {
+              "B3stop": "idle"
+            },
+            "entry": {
+              "action": "surfaceVelocity",
+              "target": "B3",
+              "velocity": [
+                0,
+                0,
+                -80
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "B4",
+      "type": "https://w3id.org/ontoeng/factory#Conveyor",
+      "representations": [
+        {
+          "file": "ConveyorNew.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        -1933.79,
+        0,
+        -2210.198
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "placementRelTo": "building",
+      "properties": {
+        "mass": 0,
+        "restitution": 0.3,
+        "friction": 0.0,
+        "MotionType": "ANIMATED"
+      },
+      "statechart": {
+        "id": "B4_SC",
+        "initial": "idle",
+        "states": {
+          "idle": {
+            "on": {
+              "B4startF": "forward",
+              "B4startB": "backward"
+            },
+            "entry": {
+              "action": "surfaceVelocity",
+              "target": "B4",
+              "velocity": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "forward": {
+            "on": {
+              "B4stop": "idle"
+            },
+            "entry": {
+              "action": "surfaceVelocity",
+              "target": "B4",
+              "velocity": [
+                0,
+                0,
+                80
+              ]
+            }
+          },
+          "backward": {
+            "on": {
+              "B4stop": "idle"
+            },
+            "entry": {
+              "action": "surfaceVelocity",
+              "target": "B4",
+              "velocity": [
+                0,
+                0,
+                -80
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "part_01",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        230,
+        -900
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "placementRelTo": "building",
+      "properties": {
+        "mass": 1,
+        "restitution": 0.1,
+        "friction": 0.95
+      }
+    },
+    {
+      "id": "part_02",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        230,
+        -700
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "placementRelTo": "building",
+      "properties": {
+        "mass": 1,
+        "restitution": 0.1,
+        "friction": 0.95
+      }
+    },
+    {
+      "id": "part_03",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        230,
+        -500
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "placementRelTo": "building",
+      "properties": {
+        "mass": 1,
+        "restitution": 0.1,
+        "friction": 0.95
+      }
+    },
+    {
+      "id": "part_04",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        230,
+        -300
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "placementRelTo": "building",
+      "properties": {
+        "mass": 1,
+        "restitution": 0.1,
+        "friction": 0.96
+      }
+    },
+    {
+      "id": "part_05",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        230,
+        -100
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "placementRelTo": "building",
+      "properties": {
+        "mass": 1,
+        "restitution": 0.1,
+        "friction": 0.97
+      }
+    },
+    {
+      "id": "part_06",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        230,
+        100
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "placementRelTo": "building",
+      "properties": {
+        "mass": 1,
+        "restitution": 0.1,
+        "friction": 0.98
+      }
+    },
+    {
+      "id": "part_07",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        230,
+        300
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "placementRelTo": "building",
+      "properties": {
+        "mass": 1,
+        "restitution": 0.1,
+        "friction": 0.99
+      }
+    },
+    {
+      "id": "part_08",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        230,
+        500
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "placementRelTo": "building",
+      "properties": {
+        "mass": 1,
+        "restitution": 0.1,
+        "friction": 0.1
+      }
+    },
+    {
+      "id": "part_09",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        230,
+        700
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "placementRelTo": "building",
+      "properties": {
+        "mass": 1,
+        "restitution": 0.1,
+        "friction": 0.101
+      }
+    },
+    {
+      "id": "part_10",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        230,
+        900
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "placementRelTo": "building",
+      "properties": {
+        "mass": 1,
+        "restitution": 0.1,
+        "friction": 0.95
+      }
+    },
+    {
+      "id": "PP",
+      "type": "https://w3id.org/ontoeng/factory#Robot",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        -96,
+        0,
+        896
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "placementRelTo": "building",
+      "statechart": {
+        "id": "PP_SC",
+        "initial": "home",
+        "states": {
+          "rest": {
+            "on": {
+              "goPick": "pick",
+              "goLower": "lower"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP.FloatingY",
+                "position": [
+                  -6,
+                  -40,
+                  -171
+                ],
+                "delay": 1000
+              },
+              {
+                "action": "moveTo",
+                "target": "PP.FloatingZ",
+                "position": [
+                  -120,
+                  80,
+                  34.902
+                ],
+                "delay": 1000
+              }
+            ]
+          },
+          "pick": {
+            "on": {
+              "goPickLower": "pickLower"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP.FloatingZ",
+                "position": [
+                  -120,
+                  80,
+                  -168.714
+                ],
+                "delay": 1000
+              }
+            ]
+          },
+          "lower": {
+            "on": {
+              "goRelease": "release"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP.FloatingY",
+                "position": [
+                  -6,
+                  -175,
+                  -171
+                ],
+                "delay": 1000
+              }
+            ]
+          },
+          "release": {
+            "on": {
+              "goRest": "rest"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP.Finger1",
+                "position": [
+                  0,
+                  -38,
+                  38
+                ],
+                "delay": 1500
+              },
+              {
+                "action": "moveTo",
+                "target": "PP.Finger2",
+                "position": [
+                  0,
+                  -38,
+                  -38
+                ],
+                "delay": 1500
+              }
+            ]
+          },
+          "home": {
+            "on": {
+              "goPick": "pick"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP.FloatingZ",
+                "position": [
+                  -120,
+                  80,
+                  0
+                ]
+              },
+              {
+                "action": "moveTo",
+                "target": "PP.FloatingY",
+                "position": [
+                  -6.0,
+                  -40,
+                  -171.0
+                ]
+              },
+              {
+                "action": "moveTo",
+                "target": "PP.Finger1",
+                "position": [
+                  -0.0,
+                  -38.0,
+                  38.0
+                ]
+              },
+              {
+                "action": "moveTo",
+                "target": "PP.Finger2",
+                "position": [
+                  -0.0,
+                  -38.0,
+                  -38.0
+                ]
+              }
+            ]
+          },
+          "pickLower": {
+            "on": {
+              "goGrip": "grip"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP.FloatingY",
+                "position": [
+                  -6,
+                  -175,
+                  -171
+                ],
+                "delay": 1000
+              }
+            ]
+          },
+          "grip": {
+            "on": {
+              "goRest": "rest"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP.Finger1",
+                "position": [
+                  0,
+                  -38,
+                  3
+                ],
+                "delay": 1500
+              },
+              {
+                "action": "moveTo",
+                "target": "PP.Finger2",
+                "position": [
+                  0,
+                  -38,
+                  -3
+                ],
+                "delay": 1500
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "PP.FloatingX",
+      "type": "https://w3id.org/ontoeng/factory#RobotArm",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb#PP_Floating_X",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP",
+      "parentObject": "PP"
+    },
+    {
+      "id": "PP.FloatingZ",
+      "type": "https://w3id.org/ontoeng/factory#RobotArm",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb#PP_Floating_Z",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP.FloatingX",
+      "parentObject": "PP.FloatingX",
+      "position": [
+        -120,
+        80,
+        0
+      ]
+    },
+    {
+      "id": "PP.FloatingY",
+      "type": "https://w3id.org/ontoeng/factory#RobotArm",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb#PP_Floating_Y",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP.FloatingZ",
+      "parentObject": "PP.FloatingZ",
+      "position": [
+        -6.0,
+        -40,
+        -171.0
+      ]
+    },
+    {
+      "id": "PP.Gripper",
+      "type": "https://w3id.org/ontoeng/factory#JawGripper",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb#PP_Gripper",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP.FloatingY",
+      "parentObject": "PP.FloatingY"
+    },
+    {
+      "id": "PP.Finger1",
+      "type": "https://w3id.org/ontoeng/factory#JawFinger",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb#PP_Finger1",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP.Gripper",
+      "parentObject": "PP.Gripper",
+      "properties": {
+        "mass": 0,
+        "restitution": 0.0,
+        "friction": 0.0,
+        "MotionType": "ANIMATED",
+        "isTrigger": true
+      },
+      "position": [
+        -0.0,
+        -38.0,
+        38.0
+      ]
+    },
+    {
+      "id": "PP.Finger2",
+      "type": "https://w3id.org/ontoeng/factory#JawFinger",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb#PP_Finger2",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP.Gripper",
+      "parentObject": "PP.Gripper",
+      "properties": {
+        "mass": 0,
+        "restitution": 0.0,
+        "friction": 0.0,
+        "MotionType": "ANIMATED",
+        "isTrigger": true
+      },
+      "position": [
+        -0.0,
+        -38.0,
+        -38.0
+      ]
+    },
+    {
+      "id": "PP2 ",
+      "type": "https://w3id.org/ontoeng/factory#Robot",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        -1921.244,
+        0,
+        745.32
+      ],
+      "rotation": [
+        0,
+        -1.564513141487717,
+        0
+      ],
+      "placementRelTo": "building",
+      "statechart": {
+        "id": "PP2_SC",
+        "initial": "rest",
+        "states": {
+          "rest": {
+            "on": {
+              "goPick": "pick",
+              "goLower": "lower"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP2.FloatingY",
+                "position": [
+                  -6,
+                  -40,
+                  -171
+                ],
+                "delay": 1000
+              },
+              {
+                "action": "moveTo",
+                "target": "PP2.FloatingZ",
+                "position": [
+                  -119.803,
+                  80,
+                  2.458
+                ],
+                "delay": 1000
+              }
+            ]
+          },
+          "pick": {
+            "on": {
+              "goPickLower": "pickLower"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP2.FloatingZ",
+                "position": [
+                  -114.954,
+                  80,
+                  -229.19
+                ],
+                "delay": 1000
+              }
+            ]
+          },
+          "lower": {
+            "on": {
+              "goRelease": "release"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP2.FloatingY",
+                "position": [
+                  -6,
+                  -175,
+                  -171
+                ],
+                "delay": 1000
+              }
+            ]
+          },
+          "release": {
+            "on": {
+              "goRest": "rest"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP2.Finger1",
+                "position": [
+                  0,
+                  -38,
+                  38
+                ],
+                "delay": 1500
+              },
+              {
+                "action": "moveTo",
+                "target": "PP2.Finger2",
+                "position": [
+                  0,
+                  -38,
+                  -38
+                ],
+                "delay": 1500
+              }
+            ]
+          },
+          "pickLower": {
+            "on": {
+              "goGrip": "grip"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP2.FloatingY",
+                "position": [
+                  -6,
+                  -175,
+                  -171
+                ],
+                "delay": 1000
+              }
+            ]
+          },
+          "grip": {
+            "on": {
+              "goRest": "rest"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP2.Finger1",
+                "position": [
+                  0,
+                  -38,
+                  3
+                ],
+                "delay": 1500
+              },
+              {
+                "action": "moveTo",
+                "target": "PP2.Finger2",
+                "position": [
+                  0,
+                  -38,
+                  -3
+                ],
+                "delay": 1500
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "PP2.FloatingX",
+      "type": "https://w3id.org/ontoeng/factory#RobotArm",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb#PP_Floating_X",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP2 ",
+      "parentObject": "PP2 "
+    },
+    {
+      "id": "PP2.FloatingZ",
+      "type": "https://w3id.org/ontoeng/factory#RobotArm",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb#PP_Floating_Z",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP2.FloatingX",
+      "parentObject": "PP2.FloatingX"
+    },
+    {
+      "id": "PP2.FloatingY",
+      "type": "https://w3id.org/ontoeng/factory#RobotArm",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb#PP_Floating_Y",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP2.FloatingZ",
+      "parentObject": "PP2.FloatingZ"
+    },
+    {
+      "id": "PP2.Gripper",
+      "type": "https://w3id.org/ontoeng/factory#JawGripper",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb#PP_Gripper",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP2.FloatingY",
+      "parentObject": "PP2.FloatingY"
+    },
+    {
+      "id": "PP2.Finger1",
+      "type": "https://w3id.org/ontoeng/factory#JawFinger",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb#PP_Finger1",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP2.Gripper",
+      "parentObject": "PP2.Gripper",
+      "properties": {
+        "mass": 0,
+        "restitution": 0.0,
+        "friction": 0.0,
+        "MotionType": "ANIMATED",
+        "isTrigger": true
+      }
+    },
+    {
+      "id": "PP2.Finger2",
+      "type": "https://w3id.org/ontoeng/factory#JawFinger",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb#PP_Finger2",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP2.Gripper",
+      "parentObject": "PP2.Gripper",
+      "properties": {
+        "mass": 0,
+        "restitution": 0.0,
+        "friction": 0.0,
+        "MotionType": "ANIMATED",
+        "isTrigger": true
+      }
+    },
+    {
+      "id": "PP3",
+      "type": "https://w3id.org/ontoeng/factory#Robot",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        -1992.839,
+        0,
+        -2936.012
+      ],
+      "rotation": [
+        0,
+        3.118903373313867,
+        0
+      ],
+      "placementRelTo": "building",
+      "statechart": {
+        "id": "PP3_SC",
+        "initial": "home",
+        "states": {
+          "ready": {
+            "on": {
+              "goPickLower": "pickLower"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP3.FloatingZ",
+                "position": [
+                  -119.803,
+                  80,
+                  10
+                ],
+                "delay": 1000
+              }
+            ]
+          },
+          "pickLower": {
+            "on": {
+              "goGrip": "grip"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP3.FloatingY",
+                "position": [
+                  -6,
+                  -175,
+                  -171
+                ],
+                "delay": 1000
+              }
+            ]
+          },
+          "grip": {
+            "on": {
+              "goRest": "rest"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP3.Finger1",
+                "position": [
+                  0,
+                  -38,
+                  3
+                ],
+                "delay": 1500
+              },
+              {
+                "action": "moveTo",
+                "target": "PP3.Finger2",
+                "position": [
+                  0,
+                  -38,
+                  -3
+                ],
+                "delay": 1500
+              }
+            ]
+          },
+          "rest": {
+            "on": {
+              "goPlace": "place"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP3.FloatingY",
+                "position": [
+                  -6,
+                  -40,
+                  -171
+                ],
+                "delay": 1000
+              }
+            ]
+          },
+          "lower": {
+            "on": {
+              "goRelease": "release"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP3.FloatingY",
+                "position": [
+                  -6,
+                  -175,
+                  -171
+                ],
+                "delay": 1000
+              }
+            ]
+          },
+          "release": {
+            "on": {
+              "goLift": "lift"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP3.Finger1",
+                "position": [
+                  0,
+                  -38,
+                  38
+                ],
+                "delay": 1500
+              },
+              {
+                "action": "moveTo",
+                "target": "PP3.Finger2",
+                "position": [
+                  0,
+                  -38,
+                  -38
+                ],
+                "delay": 1500
+              }
+            ]
+          },
+          "home": {
+            "on": {
+              "goPickLower": "pickLower"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP3.FloatingY",
+                "position": [
+                  -6,
+                  -40,
+                  -171
+                ],
+                "delay": 1000
+              },
+              {
+                "action": "moveTo",
+                "target": "PP3.FloatingZ",
+                "position": [
+                  -119.803,
+                  80,
+                  10
+                ],
+                "delay": 1000
+              }
+            ]
+          },
+          "lift": {
+            "on": {
+              "goRest": "ready"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP3.FloatingY",
+                "position": [
+                  -6,
+                  -40,
+                  -171
+                ],
+                "delay": 1000
+              }
+            ]
+          },
+          "place": {
+            "on": {
+              "goLower": "lower"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "PP3.FloatingZ",
+                "position": [
+                  -119.803,
+                  80,
+                  -155
+                ],
+                "delay": 1000
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "PP3.FloatingX",
+      "type": "https://w3id.org/ontoeng/factory#RobotArm",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb#PP_Floating_X",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP3",
+      "parentObject": "PP3"
+    },
+    {
+      "id": "PP3.FloatingZ",
+      "type": "https://w3id.org/ontoeng/factory#RobotArm",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb#PP_Floating_Z",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP3.FloatingX",
+      "parentObject": "PP3.FloatingX"
+    },
+    {
+      "id": "PP3.FloatingY",
+      "type": "https://w3id.org/ontoeng/factory#RobotArm",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb#PP_Floating_Y",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP3.FloatingZ",
+      "parentObject": "PP3.FloatingZ"
+    },
+    {
+      "id": "PP3.Gripper",
+      "type": "https://w3id.org/ontoeng/factory#JawGripper",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb#PP_Gripper",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP3.FloatingY",
+      "parentObject": "PP3.FloatingY"
+    },
+    {
+      "id": "PP3.Finger1",
+      "type": "https://w3id.org/ontoeng/factory#JawFinger",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb#PP_Finger1",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP3.Gripper",
+      "parentObject": "PP3.Gripper",
+      "properties": {
+        "mass": 0,
+        "restitution": 0.0,
+        "friction": 0.0,
+        "MotionType": "ANIMATED",
+        "isTrigger": true
+      }
+    },
+    {
+      "id": "PP3.Finger2",
+      "type": "https://w3id.org/ontoeng/factory#JawFinger",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot.glb#PP_Finger2",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP3.Gripper",
+      "parentObject": "PP3.Gripper",
+      "properties": {
+        "mass": 0,
+        "restitution": 0.0,
+        "friction": 0.0,
+        "MotionType": "ANIMATED",
+        "isTrigger": true
+      }
+    },
+    {
+      "id": "Grid",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Grid.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        540,
+        -1100
+      ],
+      "rotation": [
+        0,
+        -1.5707963267949,
+        -1.5707963267949
+      ],
+      "placementRelTo": "building",
+      "properties": {
+        "mass": 0,
+        "restitution": 0.3,
+        "friction": 0.0,
+        "MotionType": "ANIMATED"
+      }
+    },
+    {
+      "id": "Box",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Box_large.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        -2200,
+        0,
+        -3000
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "placementRelTo": "building",
+      "properties": {
+        "mass": 0,
+        "restitution": 0.3,
+        "friction": 0.0,
+        "MotionType": "ANIMATED"
+      }
+    },
+    {
+      "id": "WS2",
+      "descr": "WS2 robot picks parts from its conveyor and places them in the box.",
+      "type": "https://w3id.org/ontoeng/factory#MachineTool",
+      "representations": [
+        {
+          "file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        -2539.61,
+        0,
+        -2566.9
+      ],
+      "rotation": [
+        0,
+        -1.57673,
+        0
+      ],
+      "placementRelTo": "building"
+    },
+    {
+      "id": "WS2.base",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [
+        {
+          "file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URbase",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "placementRelTo": "WS2.Robot",
+      "parentObject": "WS2.Robot"
+    },
+    {
+      "id": "WS2.link1",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [
+        {
+          "file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URjoint1",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        86.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0.556,
+        0
+      ],
+      "placementRelTo": "WS2.base",
+      "parentObject": "WS2.base"
+    },
+    {
+      "id": "WS2.link2",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [
+        {
+          "file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URjoint2",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        65.85,
+        54
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.78
+      ],
+      "placementRelTo": "WS2.link1",
+      "parentObject": "WS2.link1"
+    },
+    {
+      "id": "WS2.link3",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [
+        {
+          "file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URjoint3",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        243.65,
+        23.6
+      ],
+      "rotation": [
+        0,
+        0,
+        0.482
+      ],
+      "placementRelTo": "WS2.link2",
+      "parentObject": "WS2.link2"
+    },
+    {
+      "id": "WS2.link4",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [
+        {
+          "file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URjoint4",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        213,
+        -8
+      ],
+      "rotation": [
+        0,
+        0,
+        -1.272
+      ],
+      "placementRelTo": "WS2.link3",
+      "parentObject": "WS2.link3"
+    },
+    {
+      "id": "WS2.link5",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [
+        {
+          "file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URjoint5",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        42.6,
+        40.8
+      ],
+      "rotation": [
+        0,
+        1.571,
+        0
+      ],
+      "placementRelTo": "WS2.link4",
+      "parentObject": "WS2.link4"
+    },
+    {
+      "id": "WS2.link6",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [
+        {
+          "file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URjoint6",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        40.8,
+        42.6
+      ],
+      "rotation": [
+        0,
+        0,
+        0.55
+      ],
+      "placementRelTo": "WS2.link5",
+      "parentObject": "WS2.link5"
+    },
+    {
+      "id": "WS2.EndEffector",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [
+        {
+          "file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#UREndEffector",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        0,
+        38
+      ],
+      "placementRelTo": "WS2.link6",
+      "parentObject": "WS2.link6"
+    },
+    {
+      "id": "WS2.Gripper1",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [
+        {
+          "file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URgripper1",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        -36.5,
+        45
+      ],
+      "placementRelTo": "WS2.EndEffector",
+      "parentObject": "WS2.EndEffector"
+    },
+    {
+      "id": "WS2.Gripper2",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "representations": [
+        {
+          "file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URgripper2",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        40.5,
+        45
+      ],
+      "placementRelTo": "WS2.EndEffector",
+      "parentObject": "WS2.EndEffector"
+    },
+    {
+      "id": "WS2.Workholding",
+      "type": "https://w3id.org/ontoeng/factory#WorkholdingPosition",
+      "position": [
+        -5.85,
+        2,
+        98
+      ],
+      "rotation": [
+        -1.5707963267949,
+        0,
+        0
+      ],
+      "placementRelTo": "WS2.EndEffector",
+      "parentObject": "WS2.EndEffector"
+    },
+    {
+      "id": "WS2.Conveyor",
+      "type": "https://w3id.org/ontoeng/factory#Conveyor",
+      "representations": [
+        {
+          "file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#Conveyor_Main",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "placementRelTo": "WS2",
+      "parentObject": "WS2"
+    },
+    {
+      "id": "WS2.PalletPosition",
+      "type": "https://w3id.org/ontoeng/factory#PalletPosition",
+      "position": [
+        0,
+        230,
+        -55.55
+      ],
+      "placementRelTo": "WS2.Conveyor",
+      "parentObject": "WS2.Conveyor"
+    },
+    {
+      "id": "WS2.Robot",
+      "type": "https://w3id.org/ontoeng/factory#Robot",
+      "representations": [
+        {
+          "file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URPPs_Robot",
+          "unit": 1
+        }
+      ],
+      "position": [
+        -330,
+        0,
+        12.5
+      ],
+      "placementRelTo": "WS2",
+      "parentObject": "WS2"
+    },
+    {
+      "id": "B1.BeforePart10.DiffuseSensor",
+      "type": "https://w3id.org/ontoeng/factory#SensorBarrier",
+      "representations": [
+        {
+          "file": "Sensor.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        150,
+        220,
+        850
+      ],
+      "rotation": [
+        4.71,
+        -1.59,
+        0
+      ],
+      "placementRelTo": "building",
+      "statechart": {
+        "id": "B1_BeforePart10_Sensor_SC",
+        "initial": "Idle",
+        "states": {
+          "Idle": {
+            "meta": {
+              "type": "https://w3id.org/ontoeng/factory#SensorIdle"
+            },
+            "on": {
+              "OBJECT_DETECTED": "Detecting"
+            }
+          },
+          "Detecting": {
+            "meta": {
+              "type": "https://w3id.org/ontoeng/factory#SensorDetecting"
+            },
+            "on": {
+              "OBJECT_REMOVED": "Idle"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "B1.BeforePart10.Receiver",
+      "type": "https://w3id.org/ontoeng/factory#SensorBarrierReceiver",
+      "representations": [
+        {
+          "file": "Sensor2.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        -300,
+        12
+      ],
+      "rotation": [
+        3.14159265358979,
+        0,
+        0
+      ],
+      "placementRelTo": "B1.BeforePart10.DiffuseSensor",
+      "parentObject": "B1.BeforePart10.DiffuseSensor"
+    },
+    {
+      "id": "B2.Mid.DiffuseSensor",
+      "type": "https://w3id.org/ontoeng/factory#SensorBarrier",
+      "representations": [
+        {
+          "file": "Sensor.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        -1116.56,
+        220,
+        750.15
+      ],
+      "rotation": [
+        4.71,
+        -0.019203673205103522,
+        0
+      ],
+      "placementRelTo": "building",
+      "statechart": {
+        "id": "B2_Mid_Sensor_SC",
+        "initial": "Idle",
+        "states": {
+          "Idle": {
+            "meta": {
+              "type": "https://w3id.org/ontoeng/factory#SensorIdle"
+            },
+            "on": {
+              "OBJECT_DETECTED": "Detecting"
+            }
+          },
+          "Detecting": {
+            "meta": {
+              "type": "https://w3id.org/ontoeng/factory#SensorDetecting"
+            },
+            "on": {
+              "OBJECT_REMOVED": "Idle"
+            },
+            "entry": [
+              {
+                "action": "sendEvent",
+                "to": "B2_SC",
+                "event": "B2approach"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "B2.Mid.Receiver",
+      "type": "https://w3id.org/ontoeng/factory#SensorBarrierReceiver",
+      "representations": [
+        {
+          "file": "Sensor2.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        -300,
+        12
+      ],
+      "rotation": [
+        3.14159265358979,
+        0,
+        0
+      ],
+      "placementRelTo": "B2.Mid.DiffuseSensor",
+      "parentObject": "B2.Mid.DiffuseSensor"
+    },
+    {
+      "id": "B2.BeforePP2.DiffuseSensor",
+      "type": "https://w3id.org/ontoeng/factory#SensorBarrier",
+      "representations": [
+        {
+          "file": "Sensor.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        -1919.008,
+        220,
+        750.15
+      ],
+      "rotation": [
+        4.71238898038469,
+        0,
+        0
+      ],
+      "placementRelTo": "building",
+      "statechart": {
+        "id": "B2_BeforePP2_Sensor_SC",
+        "initial": "Idle",
+        "states": {
+          "Idle": {
+            "meta": {
+              "type": "https://w3id.org/ontoeng/factory#SensorIdle"
+            },
+            "on": {
+              "OBJECT_DETECTED": "Detecting"
+            },
+            "entry": [
+              {
+                "action": "sendEvent",
+                "to": "B2PickupControl_SC",
+                "event": "S3clear"
+              }
+            ]
+          },
+          "Detecting": {
+            "meta": {
+              "type": "https://w3id.org/ontoeng/factory#SensorDetecting"
+            },
+            "on": {
+              "OBJECT_REMOVED": "Idle"
+            },
+            "entry": [
+              {
+                "action": "sendEvent",
+                "to": "B2PickupControl_SC",
+                "event": "S3hit"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "B2.BeforePP2.Receiver",
+      "type": "https://w3id.org/ontoeng/factory#SensorBarrierReceiver",
+      "representations": [
+        {
+          "file": "Sensor2.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        -300,
+        12
+      ],
+      "rotation": [
+        3.14159265358979,
+        0,
+        0
+      ],
+      "placementRelTo": "B2.BeforePP2.DiffuseSensor",
+      "parentObject": "B2.BeforePP2.DiffuseSensor"
+    },
+    {
+      "id": "B3.Mid.DiffuseSensor",
+      "type": "https://w3id.org/ontoeng/factory#SensorBarrier",
+      "representations": [
+        {
+          "file": "Sensor.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        -1784.2,
+        220,
+        -220.288
+      ],
+      "rotation": [
+        4.71,
+        -1.59,
+        0
+      ],
+      "placementRelTo": "building",
+      "statechart": {
+        "id": "B3_Mid_Sensor_SC",
+        "initial": "Idle",
+        "states": {
+          "Idle": {
+            "meta": {
+              "type": "https://w3id.org/ontoeng/factory#SensorIdle"
+            },
+            "on": {
+              "OBJECT_DETECTED": "Detecting"
+            }
+          },
+          "Detecting": {
+            "meta": {
+              "type": "https://w3id.org/ontoeng/factory#SensorDetecting"
+            },
+            "on": {
+              "OBJECT_REMOVED": "Idle"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "B3.Mid.Receiver",
+      "type": "https://w3id.org/ontoeng/factory#SensorBarrierReceiver",
+      "representations": [
+        {
+          "file": "Sensor2.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        -300,
+        12
+      ],
+      "rotation": [
+        3.14159265358979,
+        0,
+        0
+      ],
+      "placementRelTo": "B3.Mid.DiffuseSensor",
+      "parentObject": "B3.Mid.DiffuseSensor"
+    },
+    {
+      "id": "B3.Exit.DiffuseSensor",
+      "type": "https://w3id.org/ontoeng/factory#SensorBarrier",
+      "representations": [
+        {
+          "file": "Sensor.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        -1784.2,
+        220,
+        -1100
+      ],
+      "rotation": [
+        4.71,
+        -1.59,
+        0
+      ],
+      "placementRelTo": "building",
+      "statechart": {
+        "id": "B3_Exit_Sensor_SC",
+        "initial": "Idle",
+        "states": {
+          "Idle": {
+            "meta": {
+              "type": "https://w3id.org/ontoeng/factory#SensorIdle"
+            },
+            "on": {
+              "OBJECT_DETECTED": "Detecting"
+            }
+          },
+          "Detecting": {
+            "meta": {
+              "type": "https://w3id.org/ontoeng/factory#SensorDetecting"
+            },
+            "on": {
+              "OBJECT_REMOVED": "Idle"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "B3.Exit.Receiver",
+      "type": "https://w3id.org/ontoeng/factory#SensorBarrierReceiver",
+      "representations": [
+        {
+          "file": "Sensor2.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        -300,
+        12
+      ],
+      "rotation": [
+        3.14159265358979,
+        0,
+        0
+      ],
+      "placementRelTo": "B3.Exit.DiffuseSensor",
+      "parentObject": "B3.Exit.DiffuseSensor"
+    },
+    {
+      "id": "B4.Mid.DiffuseSensor",
+      "type": "https://w3id.org/ontoeng/factory#SensorBarrier",
+      "representations": [
+        {
+          "file": "Sensor.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        -1783.79,
+        220,
+        -2210.198
+      ],
+      "rotation": [
+        4.71,
+        -1.59,
+        0
+      ],
+      "placementRelTo": "building",
+      "statechart": {
+        "id": "B4_Mid_Sensor_SC",
+        "initial": "Idle",
+        "states": {
+          "Idle": {
+            "meta": {
+              "type": "https://w3id.org/ontoeng/factory#SensorIdle"
+            },
+            "on": {
+              "OBJECT_DETECTED": "Detecting"
+            }
+          },
+          "Detecting": {
+            "meta": {
+              "type": "https://w3id.org/ontoeng/factory#SensorDetecting"
+            },
+            "on": {
+              "OBJECT_REMOVED": "Idle"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "B4.Mid.Receiver",
+      "type": "https://w3id.org/ontoeng/factory#SensorBarrierReceiver",
+      "representations": [
+        {
+          "file": "Sensor2.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        -300,
+        12
+      ],
+      "rotation": [
+        3.14159265358979,
+        0,
+        0
+      ],
+      "placementRelTo": "B4.Mid.DiffuseSensor",
+      "parentObject": "B4.Mid.DiffuseSensor"
+    },
+    {
+      "id": "B4.BeforePP3.DiffuseSensor",
+      "type": "https://w3id.org/ontoeng/factory#SensorBarrier",
+      "representations": [
+        {
+          "file": "Sensor.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        -1783.79,
+        220,
+        -2850
+      ],
+      "rotation": [
+        4.71,
+        -1.59,
+        0
+      ],
+      "placementRelTo": "building",
+      "statechart": {
+        "id": "B4_BeforePP3_Sensor_SC",
+        "initial": "Idle",
+        "states": {
+          "Idle": {
+            "meta": {
+              "type": "https://w3id.org/ontoeng/factory#SensorIdle"
+            },
+            "on": {
+              "OBJECT_DETECTED": "Detecting"
+            }
+          },
+          "Detecting": {
+            "meta": {
+              "type": "https://w3id.org/ontoeng/factory#SensorDetecting"
+            },
+            "on": {
+              "OBJECT_REMOVED": "Idle"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "B4.BeforePP3.Receiver",
+      "type": "https://w3id.org/ontoeng/factory#SensorBarrierReceiver",
+      "representations": [
+        {
+          "file": "Sensor2.glb",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        -300,
+        12
+      ],
+      "rotation": [
+        3.14159265358979,
+        0,
+        0
+      ],
+      "placementRelTo": "B4.BeforePP3.DiffuseSensor",
+      "parentObject": "B4.BeforePP3.DiffuseSensor"
+    },
+    {
+      "id": "B2PickupControl",
+      "type": "https://w3id.org/ontoeng/factory#Actuator",
+      "placementRelTo": "building",
+      "statechart": {
+        "id": "B2PickupControl_SC",
+        "initial": "readyClear",
+        "states": {
+          "readyClear": {
+            "entry": [
+              {
+                "action": "sendEvent",
+                "to": "B2_SC",
+                "event": "B2free"
+              }
+            ],
+            "on": {
+              "S3hit": "readyOccupied",
+              "seek": "seeking"
+            }
+          },
+          "readyOccupied": {
+            "entry": [
+              {
+                "action": "sendEvent",
+                "to": "B2_SC",
+                "event": "B2hold"
+              }
+            ],
+            "on": {
+              "S3clear": "readyClear",
+              "seek": "busyBlocked"
+            }
+          },
+          "seeking": {
+            "entry": [
+              {
+                "action": "sendEvent",
+                "to": "B2_SC",
+                "event": "B2seek"
+              }
+            ],
+            "on": {
+              "S3hit": "busyBlocked"
+            },
+            "after": {
+              "4500": {
+                "target": "fault"
+              }
+            }
+          },
+          "busyBlocked": {
+            "entry": [
+              {
+                "action": "sendEvent",
+                "to": "B2_SC",
+                "event": "B2hold"
+              },
+              {
+                "action": "sendEvent",
+                "to": "PP2CycleControl_SC",
+                "event": "start"
+              }
+            ],
+            "on": {
+              "S3clear": "busyClear",
+              "cycleDone": "fault"
+            }
+          },
+          "busyClear": {
+            "entry": [
+              {
+                "action": "sendEvent",
+                "to": "B2_SC",
+                "event": "B2free"
+              }
+            ],
+            "on": {
+              "S3hit": "busyReblocked",
+              "cycleDone": "readyClear"
+            }
+          },
+          "busyReblocked": {
+            "entry": [
+              {
+                "action": "sendEvent",
+                "to": "B2_SC",
+                "event": "B2hold"
+              }
+            ],
+            "on": {
+              "S3clear": "busyClear",
+              "cycleDone": "fault"
+            }
+          },
+          "fault": {
+            "entry": [
+              {
+                "action": "sendEvent",
+                "to": "B2_SC",
+                "event": "B2stop"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "PP2CycleControl",
+      "type": "https://w3id.org/ontoeng/factory#Actuator",
+      "placementRelTo": "building",
+      "statechart": {
+        "id": "PP2CycleControl_SC",
+        "initial": "ready",
+        "states": {
+          "ready": {
+            "on": {
+              "start": "settle"
+            }
+          },
+          "settle": {
+            "after": {
+              "300": {
+                "target": "pick"
+              }
+            }
+          },
+          "pick": {
+            "entry": [
+              {
+                "action": "sendEvent",
+                "to": "PP2_SC",
+                "event": "goPick"
+              }
+            ],
+            "after": {
+              "1200": {
+                "target": "lowerPick"
+              }
+            }
+          },
+          "lowerPick": {
+            "entry": [
+              {
+                "action": "sendEvent",
+                "to": "PP2_SC",
+                "event": "goPickLower"
+              }
+            ],
+            "after": {
+              "1200": {
+                "target": "grip"
+              }
+            }
+          },
+          "grip": {
+            "entry": [
+              {
+                "action": "sendEvent",
+                "to": "PP2_SC",
+                "event": "goGrip"
+              }
+            ],
+            "after": {
+              "3600": {
+                "target": "liftTransfer"
+              }
+            }
+          },
+          "liftTransfer": {
+            "entry": [
+              {
+                "action": "sendEvent",
+                "to": "PP2_SC",
+                "event": "goRest"
+              }
+            ],
+            "after": {
+              "2000": {
+                "target": "lowerPlace"
+              }
+            }
+          },
+          "lowerPlace": {
+            "entry": [
+              {
+                "action": "sendEvent",
+                "to": "PP2_SC",
+                "event": "goLower"
+              }
+            ],
+            "after": {
+              "1000": {
+                "target": "release"
+              }
+            }
+          },
+          "release": {
+            "entry": [
+              {
+                "action": "sendEvent",
+                "to": "PP2_SC",
+                "event": "goRelease"
+              }
+            ],
+            "after": {
+              "3500": {
+                "target": "retract"
+              }
+            }
+          },
+          "retract": {
+            "entry": [
+              {
+                "action": "sendEvent",
+                "to": "PP2_SC",
+                "event": "goRest"
+              }
+            ],
+            "after": {
+              "1000": {
+                "target": "done"
+              }
+            }
+          },
+          "done": {
+            "entry": [
+              {
+                "action": "sendEvent",
+                "to": "B2PickupControl_SC",
+                "event": "cycleDone"
+              }
+            ],
+            "after": {
+              "1": {
+                "target": "ready"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
