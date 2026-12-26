@@ -1,0 +1,122 @@
+{
+  "note": "Replace only the four matching gripper asset records in the current scene. Do not load this patch as a complete scene and do not replace unrelated assets, animation, conveyors, robots, parts, sensors, or box.",
+  "source_scene": "DFE_06_corrected_scene.json",
+  "assets": [
+    {
+      "id": "WS.Gripper1",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "placementRelTo": "WS.EndEffector",
+      "parentObject": "WS.EndEffector",
+      "representations": [
+        {
+          "file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URgripper1",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        -36.5,
+        45
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "properties": {
+        "mass": 0,
+        "restitution": 0,
+        "friction": 1.0,
+        "ShapeType": "CONVEX_HULL",
+        "MotionType": "ANIMATED"
+      }
+    },
+    {
+      "id": "WS.Gripper2",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "placementRelTo": "WS.EndEffector",
+      "parentObject": "WS.EndEffector",
+      "representations": [
+        {
+          "file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URgripper2",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        40.5,
+        45
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "properties": {
+        "mass": 0,
+        "restitution": 0,
+        "friction": 1.0,
+        "ShapeType": "CONVEX_HULL",
+        "MotionType": "ANIMATED"
+      }
+    },
+    {
+      "id": "WS2.Gripper1",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "placementRelTo": "WS2.EndEffector",
+      "parentObject": "WS2.EndEffector",
+      "representations": [
+        {
+          "file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URgripper1",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        -36.5,
+        45
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "properties": {
+        "mass": 0,
+        "restitution": 0,
+        "friction": 1.0,
+        "ShapeType": "CONVEX_HULL",
+        "MotionType": "ANIMATED"
+      }
+    },
+    {
+      "id": "WS2.Gripper2",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcElementAssembly",
+      "placementRelTo": "WS2.EndEffector",
+      "parentObject": "WS2.EndEffector",
+      "representations": [
+        {
+          "file": "../AssemblyLine/GLB/UR_Pick_and_Place_Station.glb#URgripper2",
+          "unit": 1
+        }
+      ],
+      "position": [
+        0,
+        40.5,
+        45
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "properties": {
+        "mass": 0,
+        "restitution": 0,
+        "friction": 1.0,
+        "ShapeType": "CONVEX_HULL",
+        "MotionType": "ANIMATED"
+      }
+    }
+  ]
+}
